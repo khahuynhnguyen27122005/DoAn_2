@@ -1,0 +1,43 @@
+@host = http://localhost:5000/api
+
+### 1. Dang ky
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "name": "Nguyen Van A", "email": "a@test.com", "password": "abc12345" }
+
+### 2. Thu tu nang quyen admin (role phai van la customer)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "name": "Hacker", "email": "h@test.com", "password": "abc12345", "role": "admin" }
+
+### 3. Dang nhap
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "a@test.com", "password": "abc12345" }
+
+### 4. Xem tai khoan (can dang nhap truoc)
+GET {{host}}/auth/me
+
+### 5. Dang xuat
+POST {{host}}/auth/logout
+
+### 6. Sai mat khau (mong doi 401)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "a@test.com", "password": "saimatkhau1" }
+
+### 7. Mat khau yeu (mong doi 400)
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "name": "B", "email": "b@test.com", "password": "123" }
+
+### 8. Dang nhap admin
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@scentify.local", "password": "Scentify2026" }
