@@ -1,4 +1,6 @@
 @host = http://localhost:5000/api
+@userId = 6ae9f2349f5788426c7a6caf
+@adminId = 6aeb380c3999d6195de6cf88
 
 ### 1. Dang ky
 POST {{host}}/auth/register
@@ -41,3 +43,72 @@ POST {{host}}/auth/login
 Content-Type: application/json
 
 { "email": "admin@scentify.local", "password": "Scentify2026" }
+
+### 9. Admin xem danh sach nguoi dung (chay dang nhap admin so 8 truoc) - mong doi 200
+GET {{host}}/users?page=1&limit=10
+
+### 10. Admin tim kiem - mong doi 200
+GET {{host}}/users?q=a@test&role=customer
+
+### 11. Admin doi role a@test.com thanh staff - mong doi 200
+PATCH {{host}}/users/{{userId}}/role
+Content-Type: application/json
+
+{ "role": "staff" }
+
+### 12. Admin tu doi quyen cua chinh minh - mong doi 400
+PATCH {{host}}/users/{{adminId}}/role
+Content-Type: application/json
+
+{ "role": "customer" }
+
+### 13. Admin khoa tai khoan a@test.com - mong doi 200
+PATCH {{host}}/users/{{userId}}/status
+Content-Type: application/json
+
+{ "status": "blocked" }
+
+### 14. Admin mo khoa - mong doi 200
+PATCH {{host}}/users/{{userId}}/status
+Content-Type: application/json
+
+{ "status": "active" }
+
+### 15. Dang nhap a@test.com (dang la staff, khong phai admin)
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "a@test.com", "password": "abc12345" }
+
+### 16. Staff goi API admin - mong doi 403
+GET {{host}}/users
+
+### 17. Cap nhat ho so cua minh - mong doi 200
+PATCH {{host}}/users/me
+Content-Type: application/json
+
+{ "phone": "0901234567", "address": "Ho Chi Minh", "preferences": { "budgetMax": 1500000, "fragranceFamilies": ["Fresh", "Woody"], "occasions": ["Di lam"] } }
+
+### 18. Doi mat khau, sai mat khau hien tai - mong doi 400
+PATCH {{host}}/users/me/password
+Content-Type: application/json
+
+{ "currentPassword": "sai12345", "newPassword": "abc123456" }
+
+### 19. Doi mat khau dung (abc12345 -> abc123456) - mong doi 200
+PATCH {{host}}/users/me/password
+Content-Type: application/json
+
+{ "currentPassword": "abc12345", "newPassword": "abc123456" }
+
+### 20. Doi lai mat khau cu - mong doi 200
+PATCH {{host}}/users/me/password
+Content-Type: application/json
+
+{ "currentPassword": "abc123456", "newPassword": "abc12345" }
+
+### 21. Dang xuat roi goi API - mong doi 401
+POST {{host}}/auth/logout
+
+###
+GET {{host}}/users/me

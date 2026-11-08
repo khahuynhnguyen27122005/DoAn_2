@@ -2,18 +2,9 @@ import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import AppError from '../utils/AppError.js';
 import { signToken, setTokenCookie, clearTokenCookie } from '../utils/token.js';
+import toPublicUser from '../utils/toPublicUser.js';
 
-// Chỉ trả các trường an toàn ra client
-const toPublicUser = (u) => ({
-  id: u._id,
-  name: u.name,
-  email: u.email,
-  role: u.role,
-  phone: u.phone,
-  address: u.address,
-  preferences: u.preferences,
-  mustChangePassword: u.mustChangePassword,
-});
+
 
 export const register = async (req, res) => {
   // Chỉ lấy 3 trường này. KHÔNG lấy role từ body -> không ai tự đăng ký admin được
