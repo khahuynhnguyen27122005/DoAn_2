@@ -18,5 +18,5 @@ export default function ScrollProgress() {
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5">
       <div ref={bar} className="h-full origin-left bg-[#b08d4f]" style={{ transform: 'scaleX(0)' }} />
     </div>
-  );
+  );  
 }

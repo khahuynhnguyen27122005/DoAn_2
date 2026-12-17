@@ -1,0 +1,300 @@
+/* Scentify homepage - chỉ áp dụng trong .scent-home, không ảnh hưởng Admin/Staff */
+.scent-home { --ink:#241c17; --muted:#7c7064; --gold:#a8855d; color:var(--ink); background:#fbf8f4; overflow-x:clip; }
+.scent-home * { box-sizing:border-box; }
+.scent-container { width:min(100% - 44px,1280px); margin-inline:auto; }
+.scent-home a { text-decoration:none; }
+.scent-kicker { color:#987450; font-size:11px; font-weight:700; letter-spacing:.26em; }
+.scent-kicker-light { color:#cfad84; }
+
+/* Hero */
+.scent-hero { position:relative; isolation:isolate; min-height:650px; padding:100px 0 76px; background:linear-gradient(115deg,#fcf7f1 2%,#f4e8dc 66%,#ede0d1); }
+.scent-hero-halo { position:absolute; z-index:-1; width:440px; height:440px; border-radius:50%; filter:blur(70px); background:#f4dcc6; left:-240px; top:3%; opacity:.7; }
+.scent-hero-grid { display:grid; grid-template-columns: .92fr 1.08fr; align-items:center; gap:clamp(30px,5vw,100px); }
+.scent-hero-content { padding-block:40px; }
+.scent-eyebrow { display:flex; align-items:center; gap:12px; color:#937452; font-size:11px; font-weight:700; letter-spacing:.21em; }
+.scent-line { display:inline-block; height:1px; width:35px; background:#a88c67; }
+.scent-hero-title { margin:25px 0 0; max-width:660px; font-family:Georgia,'Times New Roman',serif; font-size:clamp(55px,5.6vw,94px); line-height:1.04; font-weight:400; letter-spacing:-.055em; }
+.scent-hero-title em,.scent-section-head h2 em,.scent-ai-section h2 em,.scent-story-copy h2 em { font-weight:400; color:#886347; }
+.scent-hero-description { max-width:470px; margin:27px 0 0; color:#706357; font-size:15px; line-height:1.9; }
+.scent-hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:36px; }
+.scent-btn { display:inline-flex; align-items:center; justify-content:center; gap:16px; padding:15px 24px; min-height:50px; border-radius:999px; font-size:13px; font-weight:700; transition:transform .3s,background .3s,color .3s; }
+.scent-btn:hover { transform:translateY(-3px); }
+.scent-btn-dark { color:#fff !important; background:#241c17; }
+.scent-btn-dark:hover { background:#604633; }
+.scent-btn-light { border:1px solid #a68b71; color:#3c2f25 !important; }
+.scent-btn-light:hover { background:#fff; }
+.scent-hero-detail { display:flex; align-items:center; gap:14px; max-width:390px; margin-top:54px; border-top:1px solid #d9c6b5; padding-top:19px; color:#817365; font-size:12px; line-height:1.7; }
+.scent-star { color:#ac8761; font-size:32px; }
+.scent-hero-visual { position:relative; min-width:0; padding:0 12px 25px 0; }
+.scent-hero-image-wrap { position:relative; overflow:hidden; aspect-ratio:1.05 / 1; border-radius:46% 46% 17px 17px; background:#d8bca7; box-shadow:0 30px 70px #79604a2c; }
+.scent-hero-image { width:100%; height:100%; object-fit:cover; object-position:center; transform:scale(1.025); animation:scentImageBreath 8s ease-in-out infinite alternate; }
+.scent-image-shine { pointer-events:none; position:absolute; inset:0; background:linear-gradient(120deg,#fff5e01c,transparent 50%,#ba806c18); }
+.scent-floating-note { position:absolute; left:-37px; bottom:50px; display:flex; gap:13px; align-items:center; border:1px solid #fff9; border-radius:16px; padding:17px 20px; background:#fffdf6ed; box-shadow:0 14px 40px #3d251820; backdrop-filter:blur(12px); animation:scentFloat 5s ease-in-out infinite; }
+.scent-floating-note div { display:flex; flex-direction:column; gap:4px; }
+.scent-floating-note strong { font-size:9px; letter-spacing:.14em; }
+.scent-floating-note div span { color:#7d6f61; font-size:12px; }
+.scent-note-dot { width:11px; height:11px; border-radius:100%; background:#ba855f; box-shadow:0 0 0 5px #ba855f24; }
+.scent-image-counter { position:absolute; right:27px; top:24px; color:#fff; font-size:10px; font-weight:700; letter-spacing:.17em; text-shadow:0 1px 10px #593f31; }
+.scent-scroll-hint { position:absolute; bottom:13px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:14px; font-size:9px; letter-spacing:.22em; color:#917c67; }
+.scent-scroll-rule { height:25px; width:1px; background:#a98d6d; animation:scentLinePulse 2s infinite; }
+
+/* Dải chữ */
+.scent-ticker { overflow:hidden; white-space:nowrap; border-block:1px solid #e5d6c5; background:#fffaf4; }
+.scent-ticker-track { display:flex; width:max-content; animation:scentTicker 38s linear infinite; }
+.scent-ticker-group { display:flex; gap:38px; align-items:center; flex:none; padding:17px 19px; color:#967756; font-family:Georgia,serif; font-size:22px; font-style:italic; }
+.scent-ticker-group b { font-family:sans-serif; font-style:normal; font-weight:400; }
+
+/* Sections */
+.scent-section { padding-block:100px; }
+.scent-section-head { display:flex; justify-content:space-between; align-items:end; gap:26px; margin-bottom:36px; }
+.scent-section-head h2,.scent-story-copy h2 { margin:13px 0 0; font:400 clamp(37px,4vw,58px)/1.15 Georgia,'Times New Roman',serif; letter-spacing:-.035em; }
+.scent-section-head p:not(.scent-kicker) { margin:15px 0 0; color:#7a6b60; font-size:14px; line-height:1.75; }
+.scent-text-link { flex:none; padding-bottom:7px; border-bottom:1px solid #aa8a63; font-size:13px; font-weight:700; color:#604b39; }
+.scent-text-link:hover { color:#221911; }
+.scent-text-link span { margin-left:6px; }
+.scent-family-grid,.scent-products-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+.scent-family-card { position:relative; overflow:hidden; display:block; height:390px; border-radius:18px; background:#bba38b; isolation:isolate; }
+.scent-family-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .75s ease; }
+.scent-family-card:hover img { transform:scale(1.1); }
+.scent-family-overlay { position:absolute; inset:0; background:linear-gradient(0deg,#1b140fd9 0%,#1b140f12 70%); }
+.scent-family-index { position:absolute; top:23px; left:24px; color:white; font-size:11px; font-weight:700; letter-spacing:.15em; }
+.scent-family-caption { position:absolute; bottom:24px; left:24px; right:20px; color:white; }
+.scent-family-caption small { font-size:10px; letter-spacing:.18em; opacity:.83; }
+.scent-family-caption h3 { margin:10px 0 8px; font:400 33px Georgia,serif; }
+.scent-family-caption p { margin:0; font-size:12px; line-height:1.6; opacity:.87; }
+.scent-family-arrow { position:absolute; top:20px; right:22px; border:1px solid #fffa; border-radius:100%; width:31px; height:31px; display:grid; place-items:center; color:white; transition:transform .3s,background .3s; }
+.scent-family-card:hover .scent-family-arrow { transform:rotate(45deg); background:#fff4; }
+.scent-products-section { background:#f4eee7; }
+.scent-product-card { overflow:hidden; background:#fffdf9; border:1px solid #e9dfd2; border-radius:17px; transition:box-shadow .3s, transform .3s; }
+.scent-product-card:hover { box-shadow:0 20px 38px #5943321c; transform:translateY(-5px); }
+.scent-product-image-holder { position:relative; }
+.scent-product-photo { display:grid; place-items:center; width:100%; height:270px; overflow:hidden; background:#f9f5ef; }
+.scent-product-photo img { width:100%; height:100%; padding:21px; object-fit:contain; transition:transform .5s; }
+.scent-product-card:hover .scent-product-photo img { transform:scale(1.08); }
+.scent-product-fallback { width:125px; height:170px; display:grid; place-items:center; border:1px solid #cbb69e; border-radius:15px; color:#8f7457; font:italic 23px Georgia,serif; }
+.scent-product-heart { position:absolute; right:12px; top:12px; z-index:2; }
+.scent-product-info { padding:19px; }
+.scent-product-brand { display:block; color:#9b7859; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+.scent-product-name { display:block; min-height:52px; margin-top:10px; color:#291e17; font:400 21px/1.22 Georgia,serif; }
+.scent-product-meta { margin:7px 0 0; color:#86796d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:11px; }
+.scent-product-bottom { display:flex; align-items:center; gap:8px; justify-content:space-between; margin-top:18px; padding-top:15px; border-top:1px solid #e9e0d7; }
+.scent-product-bottom strong { font-size:13px; }
+.scent-product-bottom button { flex:none; background:#261e19; color:white; padding:10px 12px; border-radius:999px; font-size:11px; font-weight:700; transition:background .2s; }
+.scent-product-bottom button:hover { background:#74523a; }
+.scent-notice { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px; border-radius:10px; background:#e9f2e7; color:#3b6239; margin-bottom:20px; padding:15px 19px; font-size:13px; }
+.scent-notice a { color:inherit; text-decoration:underline; font-weight:700; }
+.scent-empty { background:#fffdf9; border:1px solid #e8ded2; border-radius:12px; padding:30px; color:#77685c; font-size:14px; }
+
+/* AI & Brand story */
+.scent-ai-section { background:#241d18; color:#fff8ef; padding:110px 0; }
+.scent-ai-grid { display:grid; grid-template-columns:1fr .95fr; align-items:center; gap:90px; }
+.scent-ai-section h2 { font:400 clamp(40px,4.6vw,68px)/1.12 Georgia,serif; letter-spacing:-.035em; margin:18px 0 0; }
+.scent-ai-section h2 em { color:#d9b995; }
+.scent-ai-description { max-width:490px; margin:25px 0 32px; color:#d6c6b8; line-height:1.9; font-size:15px; }
+.scent-btn-cream { background:#f3e7d8; color:#302117 !important; }
+.scent-btn-cream:hover { background:white; }
+.scent-ai-demo { border:1px solid #6f5a46; border-radius:23px; background:#372a22; padding:25px; box-shadow:0 24px 70px #0004; }
+.scent-ai-demo-head { display:flex; align-items:center; gap:12px; border-bottom:1px solid #6e5443; padding-bottom:18px; }
+.scent-ai-avatar { display:grid; place-items:center; width:43px; height:43px; border-radius:50%; background:#ecd8bf; font-size:26px; color:#674a31; }
+.scent-ai-demo-head div { display:flex; flex-direction:column; gap:4px; }
+.scent-ai-demo-head strong { font-size:13px; }
+.scent-ai-demo-head small { color:#c7ac92; font-size:11px; }
+.scent-ai-online { width:9px; height:9px; border-radius:50%; background:#a8c398; margin-left:auto; }
+.scent-ai-chat-user { margin:25px 0 18px auto; max-width:75%; padding:17px 20px; border-radius:18px 18px 4px 18px; background:#e4cfb7; color:#32241b; font-size:13px; line-height:1.6; }
+.scent-ai-chat-bot { margin-right:auto; max-width:85%; padding:17px 20px; border-radius:18px 18px 18px 4px; border:1px solid #705745; background:#4c392d; color:#f9eadd; font-size:13px; line-height:1.6; }
+.scent-ai-chat-input { display:flex; justify-content:space-between; gap:12px; margin-top:25px; padding:14px 18px; border:1px solid #6d5340; border-radius:999px; font-size:11px; color:#c2a58a; }
+.scent-demo-label { text-align:center; margin:12px 0 0; color:#ad9986; font-size:10px; }
+.scent-story-section { background:#f8f3ed; padding:105px 0; }
+.scent-story-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:90px; }
+.scent-story-art { height:480px; overflow:hidden; border-radius:25px; background:#e2cab0; }
+.scent-story-art img { width:100%; height:100%; object-fit:cover; transition:transform .7s; }
+.scent-story-art:hover img { transform:scale(1.035); }
+.scent-story-copy p:not(.scent-kicker) { max-width:490px; margin:23px 0 30px; font-size:15px; line-height:1.9; color:#77685b; }
+
+/* V3: JS cập nhật transform/opacity theo vị trí cuộn THẬT.
+   Không ẩn sẵn: khi JS không chạy, nội dung vẫn hiển thị, tránh trang trắng. */
+.scent-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+}
+/* Khi hover card, vẫn có tương tác riêng trên ảnh và nút. */
+.scent-product-card:hover { box-shadow: 0 20px 38px #5943321c; }
+/* Thanh tiến độ cuộn toàn trang, không ảnh hưởng Header/Router. */
+.scent-scroll-progress {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  width: 100%; height: 3px;
+  pointer-events: none;
+  transform: scaleX(0); transform-origin: left center;
+  background: linear-gradient(90deg, #9b7046, #e3c39a, #9b7046);
+  box-shadow: 0 1px 8px #c7aa8f55;
+}
+/* Parallax nhẹ khi cuộn trong vùng hero. */
+.scent-hero-image-wrap { transform: translate3d(0, var(--scent-parallax, 0px), 0); }
+.scent-story-art img { transform:scale(1.08) translateY(var(--scent-story-offset, 0px)); }
+.scent-story-art:hover img { transform:scale(1.1) translateY(var(--scent-story-offset, 0px)); }
+.scent-enter-1,.scent-enter-2,.scent-enter-3,.scent-enter-4 { animation:scentFadeUp .85s both; }
+.scent-enter-2 { animation-delay:.16s; }
+.scent-enter-3 { animation-delay:.3s; }
+.scent-enter-4 { animation-delay:.44s; }
+@keyframes scentFadeUp { from { opacity:0; transform:translateY(34px); } to { opacity:1; transform:translateY(0); } }
+@keyframes scentImageBreath { to { transform:scale(1.085); } }
+@keyframes scentFloat { 50% { transform:translateY(-11px); } }
+@keyframes scentLinePulse { 50% { opacity:.25; transform:scaleY(.65); } }
+@keyframes scentTicker { to { transform:translateX(-50%); } }
+
+@media (max-width:1100px) {
+  .scent-hero-grid { gap:35px; }
+  .scent-hero-title { font-size:clamp(48px,6vw,77px); }
+  .scent-family-grid,.scent-products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .scent-ai-grid,.scent-story-grid { gap:45px; }
+}
+@media (max-width:760px) {
+  .scent-container { width:min(100% - 34px,1280px); }
+  .scent-hero { padding:35px 0 62px; }
+  .scent-hero-grid { grid-template-columns:1fr; gap:15px; }
+  .scent-hero-visual { order:-1; max-width:570px; margin-inline:auto; width:100%; padding:0 0 15px; }
+  .scent-hero-image-wrap { aspect-ratio:1.25/1; border-radius:110px 110px 15px 15px; }
+  .scent-floating-note { left:4px; bottom:0; padding:11px 14px; }
+  .scent-hero-content { padding-block:12px; }
+  .scent-hero-title { font-size:clamp(43px,10vw,68px); margin-top:18px; }
+  .scent-hero-detail { margin-top:26px; }
+  .scent-hero-description { margin-top:20px; }
+  .scent-scroll-hint { display:none; }
+  .scent-section { padding-block:65px; }
+  .scent-section-head { align-items:start; flex-direction:column; }
+  .scent-ai-grid,.scent-story-grid { grid-template-columns:1fr; gap:35px; }
+  .scent-ai-section,.scent-story-section { padding:75px 0; }
+  .scent-story-art { height:350px; }
+}
+@media (max-width:450px) {
+  .scent-hero-title { font-size:42px; }
+  .scent-hero-actions .scent-btn { width:100%; }
+  .scent-family-grid,.scent-products-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+  .scent-family-card { height:270px; border-radius:12px; }
+  .scent-family-index { left:13px; top:13px; }
+  .scent-family-arrow { right:12px; top:12px; }
+  .scent-family-caption { left:12px; right:10px; bottom:14px; }
+  .scent-family-caption h3 { font-size:23px; }
+  .scent-family-caption p { font-size:10px; }
+  .scent-family-caption small { font-size:9px; }
+  .scent-product-photo { height:195px; }
+  .scent-product-info { padding:12px; }
+  .scent-product-name { font-size:16px; min-height:42px; }
+  .scent-product-meta { font-size:10px; }
+  .scent-product-bottom { display:block; }
+  .scent-product-bottom button { width:100%; margin-top:12px; }
+  .scent-product-fallback { height:115px; width:75px; font-size:15px; }
+  .scent-section-head h2,.scent-story-copy h2,.scent-ai-section h2 { font-size:36px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scent-home *, .scent-home *::before, .scent-home *::after { animation:none !important; transition:none !important; }
+  .scent-reveal { opacity:1; transform:none; filter:none; }
+  .scent-scroll-progress { display:none; }
+  .scent-hero-image-wrap, .scent-story-art img { transform:none; }
+}
+/* Giữ hiệu ứng nhấc thẻ sau khi reveal hoàn thành. */
+/* Hover của sản phẩm đã được tối ưu trong phần reveal ở trên. */
+
+
+/* V4 / CINEMATIC EDITION — scope only HomePage. */
+.scent-home-v4 { --home-serif: var(--scentify-vietnamese-serif, "Times New Roman", Georgia, serif); }
+.scent-home-v4 h1, .scent-home-v4 h2, .scent-home-v4 h3, .scent-home-v4 .scent-product-name { font-family:var(--home-serif); letter-spacing:normal; line-height:1.18; }
+.scent-home-v4 .scent-hero { min-height:min(900px, 100svh); padding-top:clamp(110px, 12vh, 155px); padding-bottom:85px; }
+.scent-home-v4 .scent-hero-title { font-size:clamp(52px,5.8vw,96px); margin-top:20px; }
+.scent-home-v4 .home-v4-mask { display:block; overflow:hidden; padding:.12em 0 .16em; margin:-.08em 0; }
+.scent-home-v4 .home-v4-mask > * { display:block; animation:homeV4Title 1s cubic-bezier(.22,1,.36,1) both; }
+.scent-home-v4 .home-v4-mask:nth-child(2) > * { animation-delay:120ms; }
+.scent-home-v4 .home-v4-mask:nth-child(3) > * { animation-delay:240ms; }
+@keyframes homeV4Title { from { transform:translateY(115%); opacity:.2; } to {transform:translateY(0); opacity:1;} }
+.scent-home-v4 .scent-hero-content { transform:translate3d(0,var(--home-v4-copy,0px),0); }
+.scent-home-v4 .scent-hero-image-wrap { transform:translate3d(0,var(--home-v4-shift,0px),0); }
+.scent-home-v4 .scent-hero-image { animation:none; transform:scale(var(--home-v4-zoom,1)); }
+.scent-home-v4 .scent-scroll-hint { cursor:pointer; background:none; border:0; padding:8px; }
+.scent-home-v4 #scent-family-title { scroll-margin-top:110px; }
+.scent-home-v4 .scent-section { padding-block:clamp(70px,9vw,135px); }
+.scent-home-v4 .scent-section-head { margin-bottom:clamp(28px,5vw,64px); }
+/* Không ẩn nội dung khi JS hoặc IntersectionObserver không hoạt động. */
+.scent-home-v4 .scent-reveal { will-change:auto; }
+.scent-home-v4[data-home-motion=on] .scent-reveal { --home-x:0px; opacity:0; transform:translate3d(var(--home-x),36px,0); transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1),box-shadow .3s; transition-delay:var(--home-delay,0ms); }
+.scent-home-v4[data-home-motion=on] .scent-reveal[data-scent-reveal=left] { --home-x:-28px; }
+.scent-home-v4[data-home-motion=on] .scent-reveal[data-scent-reveal=right] { --home-x:28px; }
+.scent-home-v4[data-home-motion=on] .scent-reveal.home-v4-visible, .scent-home-v4[data-home-motion=on] .scent-reveal:focus-within { opacity:1; transform:none; }
+.scent-home-v4[data-home-motion=on] .scent-product-card.home-v4-visible:hover { transform:translateY(-5px); }
+/* Sticky chapter layout. Overflow clip (not hidden) allows sticky to follow viewport. */
+.scent-home-v4 .home-v4-discovery { display:grid; grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr); gap:clamp(36px,7vw,100px); align-items:start; }
+.scent-home-v4 .home-v4-stage { position:sticky; top:100px; height:clamp(310px,calc(100svh - 145px),690px); isolation:isolate; overflow:hidden; border-radius:22px; background:#2b3028; box-shadow:0 24px 60px #43301b17; }
+.scent-home-v4 .home-v4-frame { position:absolute; inset:0; opacity:0; transition:opacity .9s ease; overflow:hidden; }
+.scent-home-v4 .home-v4-frame.is-current { opacity:1; z-index:1; }
+.scent-home-v4 .home-v4-tone-0 { --home-tone:#627e78; }
+.scent-home-v4 .home-v4-tone-1 { --home-tone:#9b6c76; }
+.scent-home-v4 .home-v4-tone-2 { --home-tone:#34483a; }
+.scent-home-v4 .home-v4-tone-3 { --home-tone:#a16e45; }
+.scent-home-v4 .home-v4-frame, .scent-home-v4 .home-v4-mobile-image { background:linear-gradient(140deg,var(--home-tone),#27211a); }
+.scent-home-v4 .home-v4-frame img, .scent-home-v4 .home-v4-mobile-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.scent-home-v4 .home-v4-frame img[hidden], .scent-home-v4 .home-v4-mobile-image img[hidden] { display:none; }
+.scent-home-v4 .home-v4-frame img { transform:scale(1.09); transition:transform 1.3s cubic-bezier(.22,1,.36,1); }
+.scent-home-v4 .home-v4-frame.is-current img { transform:scale(1); }
+.scent-home-v4 .home-v4-stage-overlay { position:absolute; inset:0; background:linear-gradient(0deg,#17110fe8,transparent 72%),linear-gradient(145deg,#18130f45,transparent 50%); }
+.scent-home-v4 .home-v4-frame-number { position:absolute; top:22px; left:26px; color:#ffffffc7; font-family:var(--home-serif); font-size:clamp(64px,9vw,144px); line-height:1; }
+.scent-home-v4 .home-v4-stage-caption { position:absolute; bottom:74px; left:clamp(22px,4vw,48px); right:24px; display:grid; gap:12px; color:#fff8ed; }
+.scent-home-v4 .home-v4-stage-caption strong { font:400 clamp(44px,5vw,82px)/1.18 var(--home-serif); }
+.scent-home-v4 .home-v4-stage-caption span:first-child { font-size:10px; letter-spacing:.2em; font-weight:700; }
+.scent-home-v4 .home-v4-stage-caption span:last-child { font-size:14px; }
+.scent-home-v4 .home-v4-stage-nav { position:absolute; z-index:2; bottom:23px; left:clamp(22px,4vw,48px); right:clamp(22px,4vw,48px); display:flex; gap:20px; align-items:center; color:#fff6ea; font-size:11px; letter-spacing:.14em; }
+.scent-home-v4 .home-v4-stage-nav > div { display:flex; gap:7px; flex:1; }
+.scent-home-v4 .home-v4-stage-nav i { height:2px; flex:1; background:#ffffff50; transition:background .3s; }
+.scent-home-v4 .home-v4-stage-nav i.is-current { background:#f4d1a2; }
+.scent-home-v4 .home-v4-chapter { min-height:clamp(260px,48svh,460px); display:flex; flex-direction:column; justify-content:center; border-bottom:1px solid #d9cbbb; padding:35px 0; }
+.scent-home-v4 .home-v4-chapter:last-child { min-height:clamp(310px,calc(100svh - 145px),690px); border-bottom:0; }
+.scent-home-v4 .home-v4-chapter-no { display:inline-block; color:#987450; font-size:11px; letter-spacing:.18em; margin-bottom:22px; }
+.scent-home-v4 .home-v4-chapter h3 { font-size:clamp(40px,5vw,68px); font-weight:400; margin:12px 0; }
+.scent-home-v4 .home-v4-chapter h3 em { color:#a8855d; }
+.scent-home-v4 .home-v4-chapter-desc { font-size:16px; color:#716354; margin:14px 0 28px; line-height:1.8; }
+.scent-home-v4 .home-v4-chapter .scent-text-link { display:inline-block; }
+.scent-home-v4 .home-v4-mobile-image { display:none; }
+.scent-home-v4 .scent-products-section { background:linear-gradient(160deg,#eee5da,#f9f5ee); }
+.scent-home-v4 .scent-product-photo { height:clamp(230px,23vw,330px); }
+.scent-home-v4 .scent-ai-section { padding-block:clamp(85px,12vw,165px); background:radial-gradient(ellipse at 85% 20%,#58402e,#241d18 62%); }
+.scent-home-v4 .scent-ai-demo { background:#ffffff0a; border-color:#bda18355; }
+.scent-home-v4 .scent-story-section { padding-block:clamp(70px,10vw,140px); }
+.scent-home-v4 .scent-story-art { height:clamp(350px,47vw,630px); border-radius:48% 48% 18px 18px; }
+.scent-home-v4 .scent-story-art img { transition:none; }
+.scent-home-v4 .home-v4-finale { position:relative; isolation:isolate; overflow:hidden; text-align:center; padding:clamp(90px,12vw,180px) 0; color:#fff8ef; background:linear-gradient(135deg,#2d211b,#503a2d); }
+.scent-home-v4 .home-v4-watermark { position:absolute; z-index:-1; bottom:-.18em; left:50%; transform:translateX(-50%); color:#ffffff09; font:400 clamp(90px,20vw,340px)/1 var(--home-serif); white-space:nowrap; pointer-events:none; }
+.scent-home-v4 .home-v4-finale h2 { font-size:clamp(45px,7vw,100px); font-weight:400; margin:20px 0; }
+.scent-home-v4 .home-v4-finale h2 em { color:#e2bd94; }
+.scent-home-v4 .home-v4-finale p:not(.scent-kicker) { color:#e2d0bc; line-height:1.8; }
+.scent-home-v4 .home-v4-finale-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:32px; }
+.scent-home-v4 .home-v4-outline { display:inline-flex; justify-content:center; align-items:center; gap:13px; border:1px solid #b99b7b; border-radius:999px; padding:14px 24px; color:#fff8ef; font-size:13px; }
+.scent-home-v4 .home-v4-outline:hover { background:#ffffff10; }
+@media (max-width:900px), (max-height:530px) {
+  .scent-home-v4 .home-v4-discovery { display:block; }
+  .scent-home-v4 .home-v4-stage { display:none; }
+  .scent-home-v4 .home-v4-chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .scent-home-v4 .home-v4-chapter, .scent-home-v4 .home-v4-chapter:last-child { min-height:0; justify-content:flex-start; padding:0; border:1px solid #e1d4c3; border-radius:16px; overflow:hidden; }
+  .scent-home-v4 .home-v4-mobile-image { display:block; height:240px; }
+  .scent-home-v4 .home-v4-chapter-copy { padding:24px; }
+  .scent-home-v4 .home-v4-chapter-no { margin-bottom:12px; }
+  .scent-home-v4 .home-v4-chapter h3 { font-size:36px; }
+}
+@media(max-width:760px) {
+  .scent-home-v4 .scent-hero { min-height:0; padding:100px 0 55px; }
+  .scent-home-v4 .scent-hero-title { font-size:clamp(44px,10vw,68px); }
+  .scent-home-v4 .scent-hero-image-wrap, .scent-home-v4 .scent-hero-content { transform:none; }
+  .scent-home-v4 .scent-hero-image { transform:none; }
+  .scent-home-v4 .scent-story-art { height:360px; }
+}
+@media(max-width:480px) {
+  .scent-home-v4 .home-v4-chapters { grid-template-columns:1fr; gap:16px; }
+  .scent-home-v4 .home-v4-mobile-image { height:220px; }
+  .scent-home-v4 .scent-product-photo { height:195px; }
+  .scent-home-v4 .home-v4-finale-actions > a { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scent-home-v4 .scent-hero-content, .scent-home-v4 .scent-hero-image-wrap, .scent-home-v4 .scent-hero-image, .scent-home-v4 .scent-story-art img { transform:none !important; }
+  .scent-home-v4[data-home-motion=on] .scent-reveal { opacity:1; transform:none; }
+  .scent-home-v4 .home-v4-mask > * { animation:none; }
+}

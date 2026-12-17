@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { protect, authorize } from '../middleware/auth.js';
+import { listMine, createReview, listSummaries, listProduct, listAdminReviews, saveAdminReply } from '../controllers/reviewController.js';
+const router = Router();
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 40, standardHeaders: 'draft-7', legacyHeaders: false, message: { message: 'Bạn thao tác quá nhiều lần. Vui lòng thử lại sau.' } });
+router.get('/mine', protect, listMine);
+router.get('/summary', listSummaries);
+router.get('/product/:productId', listProduct);
+router.get('/admin', protect, authorize('admin'), listAdminReviews);
+router.put('/admin/:reviewId/reply', protect, authorize('admin'), limiter, saveAdminReply);
+router.post('/', protect, limiter, createReview);
+export default router;

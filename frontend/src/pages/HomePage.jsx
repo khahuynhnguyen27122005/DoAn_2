@@ -1,207 +1,401 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
-import Reveal from '../components/motion/Reveal';
-import Parallax from '../components/motion/Parallax';
-import ScrollProgress from '../components/motion/ScrollProgress';
+import { fetchProducts } from '../services/productService';
+import { formatPrice } from '../data/products';
+import { useShop } from '../context/ShopContext';
+import FavoriteButton from '../components/ui/FavoriteButton';
+import './HomePage.css';
 
-const wrap = 'mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8';
+// Ảnh banner nằm trong frontend/public/images, không cần gọi API ảnh ngoài.
+const HERO_IMAGE = '/images/scentify-hero.webp';
 
 const families = [
-  { name: 'Tươi mát', bg: 'bg-[#e4ebe3]' },
-  { name: 'Cam chanh', bg: 'bg-[#f1e6c8]' },
-  { name: 'Hương hoa', bg: 'bg-[#f0dcd6]' },
-  { name: 'Gỗ ấm', bg: 'bg-[#e5d5c0]' },
-  { name: 'Ngọt ngào', bg: 'bg-[#ecd9c4]' },
-  { name: 'Phương Đông', bg: 'bg-[#e3d7e0]' },
+  {
+    name: 'Tươi mát', sub: 'FRESH & CLEAN',
+    desc: 'Nhẹ nhàng, trong trẻo, đầy năng lượng',
+    scent: 'Tươi mát',
+    photo: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=950&q=82',
+  },
+  {
+    name: 'Hương hoa', sub: 'FLORAL NOTES',
+    desc: 'Tinh tế, mềm mại, đầy cảm xúc',
+    scent: 'Hương hoa',
+    photo: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=950&q=82',
+  },
+  {
+    name: 'Gỗ ấm', sub: 'WOODY & WARM',
+    desc: 'Sâu lắng, thanh lịch, cuốn hút',
+    scent: 'Gỗ',
+    photo: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=950&q=82',
+  },
+  {
+    name: 'Ngọt ngào', sub: 'SWEET & SOFT',
+    desc: 'Gần gũi, ấm áp, khó quên',
+    scent: 'Ngọt ngào',
+    photo: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=950&q=82',
+  },
 ];
 
-const marqueeWords = ['Tươi mát', 'Hương hoa', 'Gỗ ấm', 'Cam chanh', 'Phương Đông', 'Ngọt ngào'];
+function ProductImage({ product }) {
+  const [failed, setFailed] = useState(false);
 
-const steps = [
-  { n: '01', t: 'Chia sẻ phong cách', d: 'Cho chúng tôi biết giới tính, ngân sách, dịp sử dụng và nhóm hương bạn thích.' },
-  { n: '02', t: 'Lọc từ kho thật', d: 'Hệ thống chỉ chọn trong những sản phẩm đang có tại cửa hàng.' },
-  { n: '03', t: 'Nhận gợi ý có lý do', d: 'Mỗi gợi ý kèm giải thích vì sao phù hợp với bạn.' },
-];
-
-function Bottle({ className = '', tone = '#fffdf9' }) {
   return (
-    <svg viewBox="0 0 140 250" className={className} aria-hidden="true">
-      <rect x="52" y="4" width="36" height="34" rx="5" fill="#2a2623" />
-      <rect x="62" y="38" width="16" height="14" fill="#b08d4f" />
-      <rect x="14" y="52" width="112" height="190" rx="14" fill={tone} stroke="#b08d4f" strokeWidth="1.5" />
-      <rect x="38" y="112" width="64" height="56" rx="2" fill="#ece2d3" stroke="#d9c9b0" />
-    </svg>
+    <div className="scent-product-photo">
+      {product.image && !failed ? (
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="scent-product-fallback">Scentify</div>
+      )}
+    </div>
   );
 }
 
 export default function HomePage() {
-  return (
-    <>
-      <ScrollProgress />
+  const { addToCart } = useShop();
+  const pageRef = useRef(null);
+  const heroRef = useRef(null);
+  const progressRef = useRef(null);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [notice, setNotice] = useState('');
+  const [activeFamily, setActiveFamily] = useState(0);
 
-      {/* ===== HERO ===== */}
-      <section className="relative overflow-hidden bg-linear-to-b from-[#fbf8f3] to-[#f5efe6] pb-24 pt-32 sm:pt-40">
-        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2`}>
-          <div>
-            <Reveal>
-              <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#85652c]">
-                Scentify · Perfume boutique
-              </p>
-            </Reveal>
-            <Reveal delay={120}>
-              <h1 className="mt-5 font-serif text-5xl font-semibold leading-[1.02] text-[#1b1816] sm:text-6xl lg:text-7xl">
-                Find your scent.
-                <span className="block italic font-medium text-[#6b4f3a]">Define your style.</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={240}>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-[#5d554e]">
-                Khám phá nước hoa phù hợp với phong cách, ngân sách và những dịp quan trọng của bạn.
-              </p>
-            </Reveal>
-            <Reveal delay={360}>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/products"
-                  className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1b1816] px-8 text-sm font-medium text-[#fbf8f3] transition hover:bg-[#2a2623]"
-                >
-                  Khám phá nước hoa
-                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link
-                  to="/ai-finder"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#1b1816] px-8 text-sm font-medium text-[#1b1816] transition hover:bg-[#1b1816] hover:text-[#fbf8f3]"
-                >
-                  <Sparkles size={16} /> Hỏi AI tư vấn
-                </Link>
-              </div>
-            </Reveal>
+  useEffect(() => {
+    let active = true;
+    fetchProducts()
+      .then((items) => {
+        if (!active) return;
+        const valid = Array.isArray(items) ? items.filter((p) =>
+          p?.id && p.isActive !== false && Number(p.stock ?? 1) > 0
+        ) : [];
+        setProducts(valid.slice(0, 4));
+      })
+      .catch(() => { if (active) setLoadError(true); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  // V4: Sticky storytelling + scroll reveal hai chiều + parallax.
+  // Không can thiệp vào thao tác cuộn tự nhiên của trình duyệt.
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const elements = [...page.querySelectorAll('.scent-reveal')];
+    const chapters = [...page.querySelectorAll('[data-home-chapter]')];
+    const story = page.querySelector('.scent-story-art');
+    let observer, frame = 0, last = -1;
+    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+    function update() {
+      frame = 0;
+      const vh = window.innerHeight || 800;
+      const bounds = page.getBoundingClientRect();
+      const range = Math.max(1, bounds.height - vh);
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${clamp(-bounds.top / range, 0, 1)})`;
+      }
+      let index = 0;
+      chapters.forEach((chapter, i) => {
+        if (chapter.getBoundingClientRect().top <= vh * .53) index = i;
+      });
+      if (index !== last) { last = index; setActiveFamily(index); }
+      if (motion.matches) return;
+      if (heroRef.current) {
+        const rect = heroRef.current.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const p = clamp(-rect.top / Math.max(rect.height, 1), 0, 1);
+          heroRef.current.style.setProperty('--home-v4-shift', `${p * 104}px`);
+          heroRef.current.style.setProperty('--home-v4-copy', `${p * 40}px`);
+          heroRef.current.style.setProperty('--home-v4-zoom', `${1 + p * .12}`);
+        }
+      }
+      if (story) {
+        const rect = story.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < vh) {
+          const shift = clamp((vh / 2 - rect.top - rect.height / 2) * .07, -24, 24);
+          story.style.setProperty('--scent-story-offset', `${shift}px`);
+        }
+      }
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+    function setup() {
+      observer?.disconnect();
+      page.removeAttribute('data-home-motion');
+      elements.forEach(el => el.classList.remove('home-v4-visible'));
+      if (!motion.matches && 'IntersectionObserver' in window) {
+        observer = new IntersectionObserver(entries => {
+          entries.forEach(({target, isIntersecting}) => target.classList.toggle('home-v4-visible', isIntersecting));
+        }, { threshold: 0.04 });
+        elements.forEach(el => {
+          const b = el.getBoundingClientRect();
+          if (b.top < window.innerHeight && b.bottom > 0) el.classList.add('home-v4-visible');
+          observer.observe(el);
+        });
+        page.dataset.homeMotion = 'on';
+      }
+      schedule();
+    }
+    setup();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    motion.addEventListener?.('change', setup);
+    // Tính lại vị trí sau khi ảnh và danh mục tải xong.
+    page.addEventListener('load', schedule, true);
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(schedule) : null;
+    resizeObserver?.observe(page);
+    return () => {
+      observer?.disconnect(); resizeObserver?.disconnect(); cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      motion.removeEventListener?.('change', setup);
+      page.removeEventListener('load', schedule, true);
+      page.removeAttribute('data-home-motion');
+    };
+  }, [loading]);
+
+  function handleAdd(product) {
+    if (Number(product.stock ?? 1) <= 0) return;
+    addToCart(product);
+    setNotice(`Đã thêm ${product.name} vào giỏ hàng.`);
+  }
+
+  return (
+    <main className="scent-home scent-home-v4" ref={pageRef}>
+      <div className="scent-scroll-progress" ref={progressRef} aria-hidden="true" />
+      {/* HEADER/FOOTER do Layout hiện có của Scentify quản lý. */}
+      <section className="scent-hero" ref={heroRef}>
+        <div className="scent-hero-halo" aria-hidden="true" />
+        <div className="scent-container scent-hero-grid">
+          <div className="scent-hero-content">
+            <div className="scent-eyebrow scent-enter-1">
+              <span className="scent-line" /> THE ART OF FINDING YOUR SCENT
+            </div>
+            <h1 className="scent-hero-title">
+              <span className="home-v4-mask"><span>A fragrance</span></span>
+              <span className="home-v4-mask"><em>beyond</em></span>
+              <span className="home-v4-mask"><span>ordinary.</span></span>
+            </h1>
+            <p className="scent-hero-description scent-enter-3">
+              Mỗi mùi hương là một dấu ấn riêng. Khám phá bộ sưu tập nước hoa
+              và tìm phong cách dành cho bạn cùng Scentify.
+            </p>
+            <div className="scent-hero-actions scent-enter-4">
+              <Link className="scent-btn scent-btn-dark" to="/products">
+                Khám phá bộ sưu tập <span aria-hidden="true">↗</span>
+              </Link>
+              <Link className="scent-btn scent-btn-light" to="/ai-finder">
+                <span aria-hidden="true">✧</span> Tư vấn cùng AI
+              </Link>
+            </div>
+            <div className="scent-hero-detail scent-enter-4">
+              <span className="scent-star" aria-hidden="true">✳</span>
+              <span>Tìm mùi hương hợp gu, ngân sách và khoảnh khắc của bạn.</span>
+            </div>
           </div>
 
-          {/* 3 chai trôi với tốc độ khác nhau */}
-          <Reveal delay={200} className="relative mx-auto aspect-[5/4] w-full max-w-xl">
-            <div className="absolute inset-0 rounded-t-[999px] rounded-b-3xl bg-[#ece2d3]" />
-            <Parallax speed={-0.06} className="absolute bottom-[10%] left-[14%] w-[22%]">
-              <Bottle className="floaty" />
-            </Parallax>
-            <Parallax speed={-0.12} className="absolute bottom-[8%] left-[36%] w-[30%]">
-              <Bottle className="floaty [animation-delay:-2s]" tone="#fbf8f3" />
-            </Parallax>
-            <Parallax speed={-0.03} className="absolute bottom-[10%] right-[12%] w-[20%]">
-              <Bottle className="floaty [animation-delay:-4s]" />
-            </Parallax>
-          </Reveal>
+          <div className="scent-hero-visual scent-enter-3">
+            <div className="scent-hero-image-wrap">
+              <img
+                className="scent-hero-image"
+                src={HERO_IMAGE}
+                alt="Chai nước hoa màu hổ phách trên nền kem sang trọng"
+                loading="eager"
+                fetchPriority="high"
+              />
+              <div className="scent-image-shine" aria-hidden="true" />
+            </div>
+            <div className="scent-floating-note" aria-label="Gợi ý về nhóm hương">
+              <span className="scent-note-dot" />
+              <div>
+                <strong>FIND YOUR SIGNATURE</strong>
+                <span>Khám phá mùi hương riêng</span>
+              </div>
+              <span aria-hidden="true">✧</span>
+            </div>
+            <div className="scent-image-counter">SCENTIFY / 01</div>
+          </div>
         </div>
+        <button type="button" className="scent-scroll-hint" onClick={() => pageRef.current?.querySelector('#scent-family-title')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' })}>
+          <span>CUỘN ĐỂ KHÁM PHÁ</span><span className="scent-scroll-rule" aria-hidden="true" />
+        </button>
       </section>
 
-      {/* ===== DẢI CHỮ CHẠY NGANG ===== */}
-      <section
-        aria-label="Các nhóm hương"
-        className="marquee overflow-hidden border-y border-[#ece2d3] bg-[#fbf8f3] py-6"
-      >
-        <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
-          {[...marqueeWords, ...marqueeWords, ...marqueeWords, ...marqueeWords].map((w, i) => (
-            <span key={i} className="flex items-center gap-12 font-serif text-3xl italic text-[#6b4f3a]">
-              {w}
-              <span aria-hidden="true" className="text-[#b08d4f]">✦</span>
-            </span>
+      {/* Dải tên nhóm hương chạy nhẹ. */}
+      <div className="scent-ticker" aria-label="Nhóm hương nước hoa">
+        <div className="scent-ticker-track">
+          {[0, 1].map((n) => (
+            <div className="scent-ticker-group" key={n} aria-hidden={n === 1}>
+              <span>FRESH</span><b>✧</b><span>FLORAL</span><b>✧</b>
+              <span>WOODY</span><b>✧</b><span>SWEET</span><b>✧</b>
+              <span>YOUR SIGNATURE SCENT</span><b>✧</b>
+            </div>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* ===== NHÓM HƯƠNG ===== */}
-      <section className="bg-[#f5efe6] py-24">
-        <div className={wrap}>
-          <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#85652c]">Nhóm hương</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="mt-3 font-serif text-4xl font-semibold text-[#1b1816] sm:text-5xl">
-              Khám phá theo mùi hương
-            </h2>
-          </Reveal>
-          <div className="line-grow mt-6 h-px w-24 bg-[#b08d4f]" />
-          <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {families.map((f, i) => (
-              <Reveal key={f.name} delay={i * 80}>
-                <Link
-                  to="/products"
-                  className={`${f.bg} group flex aspect-[4/3] flex-col justify-end rounded-3xl p-5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-18px_rgba(42,38,35,0.35)]`}
-                >
-                  <span className="font-serif text-2xl text-[#1b1816] sm:text-3xl">{f.name}</span>
-                  <span className="mt-1 inline-flex items-center gap-1 text-sm text-[#5d554e]">
-                    Xem sản phẩm
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== SẢN PHẨM ĐƯỢC YÊU THÍCH (chưa có dữ liệu thật) ===== */}
-      <section className="py-24">
-        <div className={wrap}>
-          <Reveal>
-            <h2 className="font-serif text-4xl font-semibold text-[#1b1816] sm:text-5xl">Được yêu thích</h2>
-          </Reveal>
-          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
-            {[0, 1, 2, 3].map((i) => (
-              <Reveal key={i} delay={i * 100}>
-                <article className="group">
-                  <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-[#ece2d3]">
-                    <Bottle className="w-[36%] transition duration-700 group-hover:-translate-y-2 group-hover:scale-110" />
-                  </div>
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.12em] text-[#5d554e]">Thương hiệu</p>
-                  <h3 className="mt-1 font-serif text-xl text-[#1b1816] sm:text-2xl">Tên nước hoa</h3>
-                  <p className="mt-1 text-sm font-semibold">0.000.000đ</p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <p className="mt-8 text-sm text-[#5d554e]">
-            Dữ liệu sản phẩm sẽ lấy từ cơ sở dữ liệu ở Giai đoạn 3.2.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== AI FINDER (nền tối) ===== */}
-      <section className="bg-[#1b1816] py-24 text-[#fbf8f3]">
-        <div className={`${wrap} grid gap-14 lg:grid-cols-2`}>
+      <section className="scent-section scent-container" aria-labelledby="scent-family-title">
+        <div className="scent-section-head scent-reveal">
           <div>
-            <Reveal>
-              <p className="text-xs font-medium uppercase tracking-[0.26em] text-[#d4b27a]">
-                AI Fragrance Finder
-              </p>
-            </Reveal>
-            <Reveal delay={100}>
-              <h2 className="mt-4 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
-                Kể cho chúng tôi nghe về phong cách của bạn
-              </h2>
-            </Reveal>
-            <Reveal delay={200}>
-              <Link
-                to="/ai-finder"
-                className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#fbf8f3] px-8 text-sm font-medium text-[#1b1816] transition hover:bg-[#d4b27a]"
-              >
-                Bắt đầu trò chuyện <ArrowRight size={16} />
-              </Link>
-            </Reveal>
+            <p className="scent-kicker">01 — EXPLORE YOUR STYLE</p>
+            <h2 id="scent-family-title">Khám phá theo <em>mùi hương.</em></h2>
+            <p>Chọn một nhóm hương khiến bạn thấy mình trong đó.</p>
           </div>
-          <ol className="space-y-6">
-            {steps.map((s, i) => (
-              <Reveal as="li" key={s.n} delay={i * 140} className="flex gap-5 border-t border-white/15 pt-6">
-                <span className="font-serif text-4xl text-[#d4b27a]">{s.n}</span>
-                <div>
-                  <h3 className="font-serif text-2xl">{s.t}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#d9cfc2]">{s.d}</p>
+          <Link className="scent-text-link" to="/products">Xem tất cả nước hoa <span>↗</span></Link>
+        </div>
+        {/* Trên desktop, ảnh cố định một bên và đổi theo chương đang cuộn.
+            Mobile hiển thị bốn thẻ ảnh riêng, không khóa chiều cuộn. */}
+        <div className="home-v4-discovery">
+          <div className="home-v4-stage" aria-hidden="true">
+            {families.map((item, i) => (
+              <div key={item.name} className={`home-v4-frame home-v4-tone-${i} ${activeFamily === i ? 'is-current' : ''}`}>
+                <img src={item.photo} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} />
+                <div className="home-v4-stage-overlay" />
+                <span className="home-v4-frame-number">0{i + 1}</span>
+                <div className="home-v4-stage-caption">
+                  <span>{item.sub}</span><strong>{item.name}</strong>
+                  <span>{item.desc}</span>
                 </div>
-              </Reveal>
+              </div>
             ))}
-          </ol>
+            <div className="home-v4-stage-nav">
+              <span>0{activeFamily + 1} / 04</span>
+              <div>{families.map((item, i) => <i key={item.name} className={i === activeFamily ? 'is-current' : ''} />)}</div>
+            </div>
+          </div>
+          <div className="home-v4-chapters">
+            {families.map((item, i) => (
+              <article key={item.name} data-home-chapter className={`home-v4-chapter home-v4-tone-${i}`}>
+                <div className="home-v4-mobile-image"><img src={item.photo} alt={`Cảm hứng ${item.name}`} loading="lazy" decoding="async" onError={e => { e.currentTarget.hidden = true; }} /></div>
+                <div className="home-v4-chapter-copy scent-reveal" data-scent-reveal="right" style={{'--home-delay': `${i % 2 * 70}ms`}}>
+                  <span className="home-v4-chapter-no">0{i + 1} / 04</span>
+                  <p className="scent-kicker">{item.sub}</p>
+                  <h3>{item.name}<em>.</em></h3>
+                  <p className="home-v4-chapter-desc">{item.desc}.</p>
+                  <Link className="scent-text-link" to={`/products?scent=${encodeURIComponent(item.scent)}`}>Khám phá nước hoa <span aria-hidden="true">↗</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-    </>
+
+      {/* Sản phẩm thật lấy từ Backend/MongoDB. */}
+      <section className="scent-section scent-products-section">
+        <div className="scent-container">
+          <div className="scent-section-head scent-reveal">
+            <div>
+              <p className="scent-kicker">02 — CURATED FOR YOU</p>
+              <h2>Những lựa chọn <em>đáng khám phá.</em></h2>
+              <p>Các sản phẩm đang còn hàng tại Scentify.</p>
+            </div>
+            <Link className="scent-text-link" to="/products">Xem bộ sưu tập <span>↗</span></Link>
+          </div>
+          {notice && (
+            <div role="status" className="scent-notice">
+              <span>{notice}</span><Link to="/cart">Xem giỏ hàng ↗</Link>
+            </div>
+          )}
+          {loading && <p role="status" className="scent-empty">Đang tải sản phẩm từ MongoDB...</p>}
+          {!loading && loadError && (
+            <p role="alert" className="scent-empty">
+              Chưa thể tải sản phẩm. Kiểm tra kết nối Backend và thử tải lại trang.
+            </p>
+          )}
+          {!loading && !loadError && products.length === 0 && (
+            <p className="scent-empty">Hiện chưa có sản phẩm còn hàng để hiển thị.</p>
+          )}
+          {!loading && !loadError && products.length > 0 && (
+            <div className="scent-products-grid">
+              {products.map((product, i) => (
+                <article className="scent-product-card scent-reveal" key={product.id}
+                  style={{ '--home-delay': `${i * 80}ms` }}>
+                  <div className="scent-product-image-holder">
+                    <Link to={`/products/${encodeURIComponent(product.id)}`} aria-label={`Xem ${product.name}`}>
+                      <ProductImage key={product.image || product.id} product={product} />
+                    </Link>
+                    <div className="scent-product-heart">
+                      <FavoriteButton product={product} variant="icon" />
+                    </div>
+                  </div>
+                  <div className="scent-product-info">
+                    <span className="scent-product-brand">{product.brand || 'SCENTIFY'}</span>
+                    <Link to={`/products/${encodeURIComponent(product.id)}`} className="scent-product-name">
+                      {product.name}
+                    </Link>
+                    <p className="scent-product-meta">{[product.gender, product.scent, product.size].filter(Boolean).join(' · ')}</p>
+                    <div className="scent-product-bottom">
+                      <strong>{formatPrice(product.price)}</strong>
+                      <button type="button" onClick={() => handleAdd(product)} aria-label={`Thêm ${product.name} vào giỏ hàng`}>
+                        + Giỏ hàng
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Section AI — bấm để mở đúng chatbot thật hiện tại. */}
+      <section className="scent-ai-section">
+        <div className="scent-container scent-ai-grid">
+          <div className="scent-reveal" data-scent-reveal="left">
+            <p className="scent-kicker scent-kicker-light">03 — YOUR PERSONAL SCENT GUIDE</p>
+            <h2>Chưa biết chọn?<br /><em>Để AI gợi ý.</em></h2>
+            <p className="scent-ai-description">
+              Nói cho Scentify biết gu mùi hương, dịp sử dụng và ngân sách.
+              Trợ lý AI sẽ trò chuyện và tìm những lựa chọn phù hợp trong cửa hàng.
+            </p>
+            <Link className="scent-btn scent-btn-cream" to="/ai-finder">Trò chuyện với Scentify AI <span>↗</span></Link>
+          </div>
+          <div className="scent-ai-demo scent-reveal" data-scent-reveal="right" aria-label="Minh họa giao diện trợ lý AI">
+            <div className="scent-ai-demo-head"><span className="scent-ai-avatar">✧</span><div><strong>Trợ lý Scentify</strong><small>Gợi ý hương thơm theo sở thích</small></div><span className="scent-ai-online" /></div>
+            <div className="scent-ai-chat-user">Mình muốn nước hoa đi hẹn hò, tầm 2 triệu.</div>
+            <div className="scent-ai-chat-bot">Được nha ✨ Bạn thích mùi tươi mát hay ấm áp hơn?</div>
+            <div className="scent-ai-chat-input">Nhắn Scentify một điều gì đó... <span>↗</span></div>
+            <p className="scent-demo-label">Minh họa · Nhấn nút bên trái để sử dụng chatbot thật</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="scent-story-section">
+        <div className="scent-container scent-story-grid">
+          <div className="scent-story-art scent-reveal" data-scent-reveal="left">
+            <img
+              src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=82"
+              alt="Hình ảnh nước hoa phong cách tối giản"
+              loading="lazy"
+            />
+          </div>
+          <div className="scent-story-copy scent-reveal" data-scent-reveal="right">
+            <p className="scent-kicker">04 — OUR STORY</p>
+            <h2>Không chỉ là<br /><em>một mùi hương.</em></h2>
+            <p>Scentify mong muốn giúp việc chọn nước hoa trở nên thú vị và dễ dàng hơn — từ khám phá bộ sưu tập, trò chuyện cùng AI đến đặt mua sản phẩm bạn yêu thích.</p>
+            <Link to="/about" className="scent-text-link">Khám phá Scentify <span>↗</span></Link>
+          </div>
+        </div>
+      </section>
+      <section className="home-v4-finale">
+        <div className="home-v4-watermark" aria-hidden="true">SCENTIFY</div>
+        <div className="scent-container scent-reveal">
+          <p className="scent-kicker scent-kicker-light">05 — YOUR NEXT SIGNATURE</p>
+          <h2>Find your scent.<br /><em>Define your story.</em></h2>
+          <p>Hành trình mùi hương bắt đầu từ chính bạn.</p>
+          <div className="home-v4-finale-actions">
+            <Link to="/products" className="scent-btn scent-btn-cream">Khám phá bộ sưu tập <span aria-hidden="true">↗</span></Link>
+            <Link to="/ai-finder" className="home-v4-outline">Tư vấn cùng AI <span aria-hidden="true">✧</span></Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

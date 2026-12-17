@@ -1,0 +1,48 @@
+/* Scentify - Vietnamese typography patch. Import once in main.jsx. */
+:root {
+  --scentify-vietnamese-serif: "Times New Roman", "Noto Serif", serif;
+  --font-serif: var(--scentify-vietnamese-serif);
+}
+
+/* Tailwind serif and existing custom components. Keep sizes and colors. */
+.font-serif,
+.scent-home .scent-hero-title,
+.scent-home .scent-ticker-group,
+.scent-home .scent-section-head h2,
+.scent-home .scent-story-copy h2,
+.scent-home .scent-family-caption h3,
+.scent-home .scent-product-fallback,
+.scent-home .scent-product-name,
+.scent-home .scent-ai-section h2,
+.sr-panel h2,
+.sr-score > strong,
+.sr-avatar,
+.sr-form h3,
+.sc-notify-head h2 {
+  font-family: var(--scentify-vietnamese-serif) !important;
+}
+
+/* About V2 and Products V3: their own serif variables. */
+.s2-about { --s2-serif: var(--scentify-vietnamese-serif) !important; }
+.sp2-page { --sp2-serif: var(--scentify-vietnamese-serif) !important; }
+
+/* Give Vietnamese marks enough space; don't compress letters. */
+.font-serif,
+.scent-home h1, .scent-home h2, .scent-home h3,
+.scent-home .scent-product-name,
+.s2-about h1, .s2-about h2, .s2-about h3,
+.sp2-page h1, .sp2-page h2, .sp2-page h3,
+.sp2-page .sp2-card-title,
+.sr-panel h2, .sr-form h3, .sc-notify-head h2 {
+  letter-spacing: normal !important;
+  line-height: 1.18 !important;
+  font-kerning: normal;
+}
+
+/* Prevent animation masks from clipping accents, keep animation itself. */
+.s2-about .s2-mask,
+.sp2-page .sp2-title-mask {
+  padding-top: .12em !important;
+  padding-bottom: .18em !important;
+  margin-bottom: 0 !important;
+}

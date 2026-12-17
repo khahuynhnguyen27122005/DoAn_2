@@ -1,0 +1,19 @@
+SCENTIFY - DOI SOAT QR VA XAC NHAN BAT DAU GIAO HANG
+
+FILE DUOC SUA:
+  frontend/src/pages/admin/AdminOrdersPage.jsx
+
+HUONG DAN:
+1. Sao luu AdminOrdersPage.jsx dang dung (vi du doi ten thanh AdminOrdersPage.backup.jsx ngoai thu muc src).
+2. Copy AdminOrdersPage.jsx moi vao C:\Users\ACER\Desktop\DOAN2\scentify\frontend\src\pages\admin\
+3. Khong can sua Backend (managementOrderController.js da kiem tra paymentStatus).
+4. Neu Vite va Node dang chay: luu file, tai lai trang /admin/orders. Neu chua chay, npm run dev trong frontend/backend.
+5. Thu tren DON DEMO: DON BANK_QR co trang thai confirmed va paymentStatus unpaid.
+   - Chua co tien: KHONG nhap ma giao dich gia, bam Huy hop thoai.
+   - Khi da kiem chung TAI KHOAN NGAN HANG that, nhap ma giao dich that va xac nhan doi soat.
+   - paymentStatus = paid -> nut 'Xac nhan bat dau giao hang' xuat hien.
+   - Nhan nut do -> status = shipping.
+   - Sau giao -> status = completed.
+
+Luu y: QR tinh khong tu dong doi soat; thao tac xac nhan chi cap nhat co so du lieu, khong chuyen tien.
+File STAFF: StaffOrdersPage neu tai su dung AdminOrdersPage voi staffMode se duoc cap nhat giao dien tu dong.
